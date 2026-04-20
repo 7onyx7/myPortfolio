@@ -69,7 +69,7 @@ export default function AboutMe() {
               className="text-lg sm:text-xl leading-relaxed mb-6"
               delay={0.2}
             >
-              Romeo Shamoun. Software developer and solo founder building websites, AI agents, and full-stack applications for clients who demand results.
+              Hey everyone, I&apos;m Romeo Shamoun. I&apos;m a passionate CS student and software engineer currently focused on building and selling my own product.
             </ScrollRevealText>
             <ScrollRevealText
               as="p"
@@ -77,7 +77,7 @@ export default function AboutMe() {
               delay={0.4}
               staggerDelay={0.02}
             >
-              I thrive on solving complex problems and shipping products that look incredible and perform even better. From sleek landing pages to intelligent automation. If you can dream it, I can build it.
+              I am focused on catching more revenue and booking more appointments for different service-based businesses.
             </ScrollRevealText>
             <ScrollRevealText
               as="p"
