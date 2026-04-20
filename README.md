@@ -1,7 +1,7 @@
 
-# Onyx Portfolio
+# Romeo Shamoun | Solo Founder | Software Engineer
 
-Modern portfolio for Onyx — solo founder & software engineer. Built with Next.js, React, and Tailwind CSS. Showcasing projects, skills, and a dynamic, interactive UI.
+Modern portfolio for Romeo Shamoun. Built with Next.js, React, and Tailwind CSS. Showcasing projects, skills, and a dynamic, interactive UI.
 
 
 ## 🚀 Live Demo
@@ -20,7 +20,7 @@ https://7onyx7.vercel.app
 
 ## 📖 About
 
-Hi, I’m Onyx—a driven software engineer and solo founder with a passion for building innovative products from the ground up. I thrive on solving complex problems, leading projects end-to-end, and constantly pushing the boundaries of what’s possible in tech. This portfolio highlights my work in full-stack development, 3D graphics, and product leadership.
+Hey everyone, I’m Romeo Shamoun. I’m a passionate CS student and software engineer currently focused on building and selling my own product. I am focused on catching more revenue and booking more appointments for different service-based businesses.
 
 
 ## 🧰 Tech Stack
