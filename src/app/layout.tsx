@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { profileStructuredData, site } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,27 +13,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'https://7onyx7.vercel.app';
-
 export const viewport: Viewport = {
   themeColor: "#06040b",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Romeo Shamoun | Founder and Software Developer",
-  description:
-    "I build websites, AI agents, and full-stack applications.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Romeo Shamoun | Founder and Software Developer",
-    description:
-      "I build websites, AI agents, and full-stack applications.",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [{ url: "/opengraph-image", alt: site.title }],
   },
 };
 
@@ -44,6 +54,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(profileStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>

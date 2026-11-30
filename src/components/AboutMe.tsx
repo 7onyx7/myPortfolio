@@ -35,7 +35,7 @@ export default function AboutMe() {
               className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] leading-[1.1]"
               {...fade(0)}
             >
-              Hey everyone, I&apos;m Romeo Shamoun. I&apos;m an entrepreneur and software engineer focused on{' '}
+              Hey everyone, I&apos;m Romeo Shamoun. I&apos;m a software developer and founder of NightAI, focused on{' '}
               building and selling my own product.
             </motion.p>
             <motion.p
@@ -43,7 +43,8 @@ export default function AboutMe() {
               style={{ color: 'var(--fg-muted)' }}
               {...fade(0.15)}
             >
-              I am focused on catching more revenue and booking more appointments for different service-based businesses.
+              Through NightAI, I build AI receptionists for law firms, custom automations, and websites.
+              I also work with clients worldwide to develop full-stack web and mobile applications with React, Next.js, and TypeScript.
             </motion.p>
           </div>
 

@@ -22,7 +22,7 @@ const sectionColors: Record<string, { r: number; g: number; b: number; opacity: 
 };
 
 export default function Home() {
-  const mainRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sections = Object.keys(sectionColors);
@@ -52,7 +52,7 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <div ref={mainRef} className="relative min-h-screen" style={{ background: 'var(--bg)', color: 'var(--fg)' }}>
+      <main ref={mainRef} className="relative min-h-screen" style={{ background: 'var(--bg)', color: 'var(--fg)' }}>
         <MagneticCursor />
         <ScrollProgress />
         <Navbar />
@@ -63,7 +63,7 @@ export default function Home() {
         <Services />
         <AboutMe />
         <CallToAction />
-      </div>
+      </main>
     </SmoothScroll>
   );
 }

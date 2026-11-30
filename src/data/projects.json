@@ -2,9 +2,9 @@
   {
     "id": "nightai",
     "title": "NightAI",
-    "subtitle": "AI Agency",
-    "description": "AI receptionists, automation and websites. Done for you.",
-    "longDescription": "An AI agency for service businesses. NightAI builds and runs AI receptionists that answer calls, book appointments with calendar sync and double-booking protection, follow up by email, and hand off to a human when needed. It also automates the busywork behind the front desk and builds the websites that bring customers in. Live in days, not months.",
+    "subtitle": "AI Legal Intake",
+    "description": "AI intake for law firms, custom automation, and websites.",
+    "longDescription": "I founded and built NightAI, an AI intake platform for law firms. Its receptionists answer calls, capture inquiry details, request or book consultations against configured availability, and hand off context to the firm's team. NightAI also offers custom workflow automation and website development.",
     "techStack": [
       "Node.js",
       "Express",
@@ -19,8 +19,9 @@
     "category": "ai",
     "type": "venture",
     "featured": true,
-    "liveUrl": "https://www.getnightai.com",
-    "imageUrl": "/nightai.png"
+    "liveUrl": "https://getnightai.com",
+    "imageUrl": "/nightai-legal-intake.png",
+    "imageAlt": "NightAI's orange-glow homepage artwork: Your next client is calling. AI intake for law firms."
   },
   {
     "id": "bantrwrld",

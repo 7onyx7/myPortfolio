@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
+import { site } from '@/lib/site';
 
-export const alt = 'Romeo Shamoun | Founder and Software Developer';
+export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -24,7 +25,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 22, letterSpacing: 3, textTransform: 'uppercase' }}>
           <span>Founder, NightAI</span>
-          <span>Chicago</span>
+          <span>Based in Chicago · Working worldwide</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>

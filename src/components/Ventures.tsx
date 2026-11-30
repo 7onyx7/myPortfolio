@@ -15,6 +15,7 @@ interface Venture {
   type?: string;
   liveUrl?: string;
   imageUrl?: string;
+  imageAlt?: string;
 }
 
 const ventures: Venture[] = (projectsData as Venture[]).filter((p) => p.type === 'venture');
@@ -55,7 +56,7 @@ export default function Ventures() {
                 {v.imageUrl && (
                   <Image
                     src={v.imageUrl}
-                    alt={v.title}
+                    alt={v.imageAlt || v.title}
                     fill
                     sizes="(min-width: 1024px) 66vw, 100vw"
                     className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
