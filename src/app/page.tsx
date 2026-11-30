@@ -16,7 +16,7 @@ const sectionColors: Record<string, { r: number; g: number; b: number; opacity: 
   home:     { r: 139, g: 92, b: 246, opacity: 0.08 },
   ventures: { r: 124, g: 58, b: 237, opacity: 0.12 },
   services: { r: 168, g: 85, b: 247, opacity: 0.14 },
-  work:     { r: 46, g: 230, b: 255, opacity: 0.12 },
+  work:     { r: 167, g: 139, b: 250, opacity: 0.12 },
   about:    { r: 99, g: 102, b: 241, opacity: 0.12 },
   contact:  { r: 139, g: 92, b: 246, opacity: 0.14 },
 };

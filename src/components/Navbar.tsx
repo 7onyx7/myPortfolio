@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLenis } from '@/hooks/useLenis';
 import { useHaptics } from '@/hooks/useHaptics';
-import LogoMark from './LogoMark';
 
 const navItems = [
   { name: 'NightAI', href: '#ventures' },
@@ -60,42 +59,36 @@ export default function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
+        isScrolled || isOpen
           ? 'bg-[#06040b]/80 backdrop-blur-xl border-b border-white/[0.06]'
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
+      <div className="px-6 sm:px-10">
+      <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <button
             onClick={() => { haptics.light(); scrollToSection('#home'); }}
-            className="flex items-center gap-2.5 group"
+            className="group"
             aria-label="Go to home"
             data-magnetic
           >
-            <LogoMark size={36} />
             <span
-              className="hidden sm:block text-sm font-medium tracking-[0.18em] uppercase transition-colors duration-300"
-              style={{ color: 'var(--fg-muted)' }}
+              className="block text-sm font-semibold tracking-[0.18em] uppercase transition-colors duration-300 text-[var(--fg)] group-hover:text-violet-400"
             >
               Romeo Shamoun
             </span>
           </button>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1 -mr-4">
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
                 className="relative px-4 py-2 text-sm font-medium transition-colors"
-                style={{
-                  color:
-                    activeSection === item.href.slice(1)
-                      ? 'var(--fg)'
-                      : 'var(--fg-muted)',
-                }}
+                style={{ color: 'var(--fg)' }}
                 data-magnetic
               >
                 {activeSection === item.href.slice(1) && (
@@ -115,7 +108,7 @@ export default function Navbar() {
           <button
             onClick={() => { haptics.toggle(); setIsOpen(!isOpen); }}
             className="md:hidden p-2"
-            style={{ color: 'var(--fg-muted)' }}
+            style={{ color: 'var(--fg)' }}
             aria-label="Toggle menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -143,12 +136,12 @@ export default function Navbar() {
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left px-4 py-3 text-sm font-medium transition-colors"
+                className="block w-full text-left py-3 text-sm font-medium transition-colors"
                 style={{
                   color:
                     activeSection === item.href.slice(1)
                       ? 'var(--accent)'
-                      : 'var(--fg-muted)',
+                      : 'var(--fg)',
                 }}
               >
                 {item.name}
@@ -156,6 +149,7 @@ export default function Navbar() {
             ))}
           </div>
         </motion.div>
+      </div>
       </div>
     </motion.nav>
   );

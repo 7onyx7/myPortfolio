@@ -7,7 +7,6 @@
   --fg-muted: #8f8aa3;
   --accent: #8b5cf6;
   --accent-light: #b49bff;
-  --spark: #2ee6ff;
   --glass-bg: rgba(255, 255, 255, 0.03);
   --glass-border: rgba(255, 255, 255, 0.06);
   --glass-hover: rgba(255, 255, 255, 0.08);
@@ -20,7 +19,6 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
 }
 
 /* ─── Base ─── */
@@ -85,14 +83,6 @@ body {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* ─── Text Gradient ─── */
-.text-gradient {
-  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-light) 45%, var(--spark) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 /* ─── Reduced Motion ─── */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -103,22 +93,12 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
-/* ─── Hero name: white into lavender, lit from behind in violet ─── */
+/* ─── Hero name: clean solid white over the video ─── */
 .text-hero {
-  background: linear-gradient(180deg, #ffffff 0%, #ded3ff 55%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.45)) drop-shadow(0 0 2px rgba(46, 230, 255, 0.25));
+  color: #ffffff;
 }
 
 /* ─── Editorial type ─── */
-.serif-i {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
 .label {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.72rem;

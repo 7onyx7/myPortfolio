@@ -1,9 +1,8 @@
 'use client';
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useHaptics } from '@/hooks/useHaptics';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
-import { FiExternalLink, FiGithub, FiChevronDown } from 'react-icons/fi';
+import { useHaptics } from '@/hooks/useHaptics';
 import SectionHeader from './SectionHeader';
 import projectsData from '@/data/projects.json';
 
@@ -13,213 +12,115 @@ interface Project {
   description: string;
   longDescription?: string;
   techStack: string[];
-  category: string;
   type?: string;
-  featured?: boolean;
+  award?: string;
   liveUrl?: string;
   githubUrl?: string;
   imageUrl?: string;
+  imageFit?: 'cover' | 'contain';
 }
 
 const projects: Project[] = (projectsData as Project[]).filter((p) => p.type !== 'venture');
-const categories = ['all', 'web', 'ai', 'fullstack'];
-const categoryLabels: Record<string, string> = {
-  all: 'All',
-  web: 'Web',
-  ai: 'AI',
-  fullstack: 'Full-Stack',
-};
+const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function ProjectGallery() {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-15% 0px' });
   const haptics = useHaptics();
-
-  const filtered =
-    activeCategory === 'all'
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const href = project.liveUrl ?? project.githubUrl;
+  const linkLabel = project.liveUrl ? 'Visit site' : 'View code';
+  const flip = index % 2 === 1;
+  const contain = project.imageFit === 'contain';
 
   return (
-    <section id="work" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
-      <div ref={ref} className="max-w-7xl mx-auto">
-        <SectionHeader index="02" label="Selected work" title="Things I" italic="shipped." />
+    <motion.a
+      ref={ref}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => haptics.light()}
+      className="group grid lg:grid-cols-12 gap-x-12 gap-y-8 items-center"
+      data-magnetic
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 1, ease }}
+    >
+      {/* Image */}
+      <div
+        className={`relative lg:col-span-7 aspect-[16/10] overflow-hidden rounded-2xl border ${flip ? 'lg:order-2' : ''}`}
+        style={{ borderColor: 'rgba(255,255,255,0.08)', background: 'rgba(139,92,246,0.06)' }}
+      >
+        {project.imageUrl && (
+          <Image
+            src={project.imageUrl}
+            alt={`${project.title} screenshot`}
+            fill
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className={`transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${
+              contain ? 'object-contain py-6' : 'object-cover object-top'
+            }`}
+          />
+        )}
+        <span
+          className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+          style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.6)' }}
+        />
+      </div>
 
-        {/* Filter pills */}
-        <div className="flex flex-wrap gap-2 mb-12 relative">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                haptics.selection();
-                setActiveCategory(cat);
-                setExpandedId(null);
-              }}
-              className="relative px-5 py-2 text-sm font-medium rounded-full transition-colors"
-              style={{
-                color: activeCategory === cat ? 'var(--bg)' : 'var(--fg-muted)',
-              }}
-              data-magnetic
-            >
-              {activeCategory === cat && (
-                <motion.div
-                  layoutId="activeFilter"
-                  className="absolute inset-0 rounded-full"
-                  style={{ backgroundColor: 'var(--accent)' }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">{categoryLabels[cat]}</span>
-            </button>
+      {/* Text */}
+      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+        <span className="label" style={{ color: 'var(--accent-light)' }}>
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <h3 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.03em]">{project.title}</h3>
+
+        {project.award && (
+          <p
+            className="mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 label"
+            style={{ borderColor: 'rgba(139,92,246,0.45)', color: 'var(--fg)' }}
+          >
+            <span aria-hidden="true" style={{ color: 'var(--accent-light)' }}>★</span>
+            {project.award}
+          </p>
+        )}
+
+        <p className="mt-5 text-lg leading-snug" style={{ color: 'var(--fg)' }}>
+          {project.description}
+        </p>
+        {project.longDescription && (
+          <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+            {project.longDescription}
+          </p>
+        )}
+
+        <p className="mt-5 label leading-relaxed">{project.techStack.join('  /  ')}</p>
+
+        <span className="mt-7 inline-flex items-center gap-3">
+          <span className="label" style={{ color: 'var(--fg)' }}>{linkLabel}</span>
+          <span
+            className="flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 group-hover:-rotate-45 group-hover:bg-[var(--fg)] group-hover:text-[var(--bg)]"
+            style={{ borderColor: 'rgba(255,255,255,0.2)' }}
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </span>
+      </div>
+    </motion.a>
+  );
+}
+
+export default function ProjectGallery() {
+  return (
+    <section id="work" className="relative z-10 py-24 sm:py-40 px-6 sm:px-10">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader index="02" label="Selected work" title="Things I shipped" />
+
+        <div className="grid gap-y-20 sm:gap-y-32">
+          {projects.map((p, i) => (
+            <ProjectRow key={p.id} project={p} index={i} />
           ))}
         </div>
-
-        {/* Project Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project, i) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{
-                  delay: i * 0.08,
-                  duration: 0.5,
-                  layout: { type: 'spring', stiffness: 300, damping: 30 },
-                }}
-                className="rounded-2xl overflow-hidden group border border-white/[0.08] bg-white/[0.015] transition-colors duration-500 hover:border-[rgba(139,92,246,0.45)]"
-                data-magnetic
-              >
-                {/* Card image */}
-                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[rgba(139,92,246,0.05)] to-transparent">
-                  {project.imageUrl ? (
-                    <Image
-                      src={project.imageUrl}
-                      alt={project.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-4xl opacity-10">&#9670;</span>
-                    </div>
-                  )}
-                  {/* Category badge */}
-                  <span
-                    className="absolute top-3 right-3 text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full"
-                    style={{
-                      backgroundColor: 'rgba(0,0,0,0.5)',
-                      color: 'var(--accent)',
-                      backdropFilter: 'blur(4px)',
-                    }}
-                  >
-                    {categoryLabels[project.category] || project.category}
-                  </span>
-                </div>
-
-                {/* Card body */}
-                <div className="p-6">
-                  <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--fg)' }}>
-                    {project.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--fg-muted)' }}>
-                    {project.description}
-                  </p>
-
-                  {/* Tech badges */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.techStack.slice(0, 3).map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] px-2 py-0.5 rounded"
-                        style={{
-                          backgroundColor: 'rgba(255,255,255,0.05)',
-                          color: 'var(--fg-muted)',
-                        }}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                    {project.techStack.length > 3 && (
-                      <span className="text-[11px] px-2 py-0.5" style={{ color: 'var(--fg-muted)' }}>
-                        +{project.techStack.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Expand toggle */}
-                  <button
-                    onClick={() => {
-                      haptics.light();
-                      setExpandedId(expandedId === project.id ? null : project.id);
-                    }}
-                    className="flex items-center gap-1 text-xs transition-colors"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {expandedId === project.id ? 'Less' : 'More'}
-                    <motion.span
-                      animate={{ rotate: expandedId === project.id ? 180 : 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <FiChevronDown className="w-3 h-3" />
-                    </motion.span>
-                  </button>
-
-                  {/* Expanded content */}
-                  <AnimatePresence>
-                    {expandedId === project.id && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-4 border-t border-white/5 mt-4">
-                          <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--fg-muted)' }}>
-                            {project.longDescription || project.description}
-                          </p>
-                          <div className="flex gap-4">
-                            {project.githubUrl && (
-                              <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => haptics.light()}
-                                className="flex items-center gap-1.5 text-sm transition-colors hover:opacity-80"
-                                style={{ color: 'var(--fg-muted)' }}
-                              >
-                                <FiGithub className="w-4 h-4" /> Code
-                              </a>
-                            )}
-                            {project.liveUrl && (
-                              <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => haptics.light()}
-                                className="flex items-center gap-1.5 text-sm transition-colors hover:opacity-80"
-                                style={{ color: 'var(--accent)' }}
-                              >
-                                <FiExternalLink className="w-4 h-4" /> Live
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
       </div>
     </section>
   );

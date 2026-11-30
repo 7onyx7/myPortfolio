@@ -88,7 +88,7 @@ export default function Hero() {
                 className="h-full w-full"
                 style={{
                   background:
-                    'radial-gradient(60% 55% at 70% 35%, rgba(139,92,246,0.55) 0%, rgba(76,29,149,0.25) 40%, transparent 75%), radial-gradient(40% 35% at 20% 80%, rgba(46,230,255,0.12) 0%, transparent 70%), #06040b',
+                    'radial-gradient(60% 55% at 70% 35%, rgba(139,92,246,0.55) 0%, rgba(76,29,149,0.25) 40%, transparent 75%), radial-gradient(40% 35% at 20% 80%, rgba(167,139,250,0.14) 0%, transparent 70%), #06040b',
                 }}
               />
             )}
@@ -116,15 +116,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.8, ease }}
           >
-            <span className="label">Founder, NightAI</span>
-            <span className="label hidden sm:inline">Chicago {time && `· ${time}`}</span>
-            <span className="label flex items-center gap-2" style={{ color: 'var(--fg)' }}>
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping" style={{ background: 'var(--spark)' }} />
-                <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: 'var(--spark)' }} />
-              </span>
-              Available worldwide
-            </span>
+            <span className="label" style={{ color: 'var(--fg)' }}>Founder, NightAI</span>
+            <span className="label" style={{ color: 'var(--fg)' }}>Chicago {time && `· ${time}`}</span>
           </motion.div>
         </motion.div>
 
@@ -134,12 +127,12 @@ export default function Hero() {
           style={{ y: nameY, opacity: nameOpacity }}
         >
           <div className="mx-auto max-w-7xl">
-            <h1 className="font-semibold tracking-[-0.055em] leading-[0.82] text-[19vw] sm:text-[15vw] lg:text-[13.5vw]">
+            <h1 className="font-semibold tracking-[-0.055em] leading-[0.82] text-[13vw] sm:text-[9.5vw] lg:text-[8vw]">
               {['Romeo', 'Shamoun'].map((word, i) => (
-                <span key={word} className="block overflow-hidden pb-[0.06em]">
+                <span key={word} className="block overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.22em] -mb-[0.16em]">
                   <motion.span
                     className="block text-hero"
-                    initial={{ y: '110%' }}
+                    initial={{ y: '140%' }}
                     animate={{ y: 0 }}
                     transition={{ delay: 0.15 + i * 0.12, duration: 1.1, ease }}
                   >
@@ -156,7 +149,7 @@ export default function Hero() {
               transition={{ delay: 0.7, duration: 0.9, ease }}
             >
               <p className="max-w-md text-lg sm:text-xl leading-snug" style={{ color: 'var(--fg)' }}>
-                I build websites, <span className="serif-i text-2xl sm:text-[1.6rem]" style={{ color: 'var(--accent-light)' }}>AI agents</span>, and full-stack applications.
+                I build websites, <span style={{ color: 'var(--accent-light)' }}>AI agents</span>, and full-stack applications.
               </p>
               <a
                 href="#ventures"

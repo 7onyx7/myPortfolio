@@ -20,7 +20,7 @@ export default function CallToAction() {
   const haptics = useHaptics();
 
   return (
-    <section id="contact" className="relative z-10 overflow-hidden pt-32 sm:pt-48 px-6 sm:px-10">
+    <section id="contact" className="relative z-10 overflow-hidden pt-24 sm:pt-48 px-6 sm:px-10">
       {/* Horizon glow */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
@@ -37,19 +37,19 @@ export default function CallToAction() {
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <span className="label" style={{ color: 'var(--spark)' }}>(05)</span>
+          <span className="label" style={{ color: 'var(--accent-light)' }}>(05)</span>
           <span className="label">Contact</span>
         </motion.div>
 
         <h2 className="font-semibold tracking-[-0.05em] leading-[0.9] text-[16vw] sm:text-[11vw]">
           {[
             <>Let&apos;s build</>,
-            <>something <span key="i" className="serif-i" style={{ color: 'var(--accent-light)' }}>together.</span></>,
+            <>something together<span style={{ color: 'var(--accent)' }}>.</span></>,
           ].map((line, i) => (
-            <span key={i} className="block overflow-hidden pb-[0.08em]">
+            <span key={i} className="block overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.22em] -mb-[0.22em]">
               <motion.span
                 className="block"
-                initial={{ y: '110%' }}
+                initial={{ y: '135%' }}
                 animate={isInView ? { y: 0 } : {}}
                 transition={{ delay: i * 0.12, duration: 1.1, ease }}
               >
@@ -66,14 +66,14 @@ export default function CallToAction() {
           transition={{ delay: 0.4, duration: 0.9, ease }}
         >
           <p className="max-w-sm text-lg leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-            Have a project in mind? I&apos;m always open to new opportunities and collaborations.
+            Need a website, an AI agent, or an app built? Tell me what you&apos;re working on and I&apos;ll get back to you.
           </p>
 
           <a
             href={`mailto:${EMAIL}`}
             onClick={() => haptics.medium()}
             data-magnetic
-            className="group relative inline-flex items-center gap-4 rounded-full px-8 py-5 text-base font-medium overflow-hidden"
+            className="group relative inline-flex items-center justify-center gap-4 rounded-full px-8 py-5 text-base font-medium overflow-hidden"
             style={{ background: 'var(--fg)', color: 'var(--bg)' }}
           >
             <span
@@ -87,7 +87,7 @@ export default function CallToAction() {
 
         {/* Footer */}
         <footer
-          className="mt-32 sm:mt-40 py-8 border-t flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between"
+          className="mt-24 sm:mt-40 py-8 border-t flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between"
           style={{ borderColor: 'rgba(255,255,255,0.08)' }}
         >
           <span className="label">&copy; {new Date().getFullYear()} Romeo Shamoun</span>

@@ -76,7 +76,7 @@ export default function MagneticCursor() {
           y: cursorY,
           width: 6,
           height: 6,
-          backgroundColor: '#2ee6ff',
+          backgroundColor: '#b49bff',
           translateX: '-50%',
           translateY: '-50%',
           opacity: isVisible ? 1 : 0,

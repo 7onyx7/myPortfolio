@@ -24,9 +24,9 @@ export default function AboutMe() {
   });
 
   return (
-    <section id="about" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
+    <section id="about" className="relative z-10 py-24 sm:py-40 px-6 sm:px-10">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader index="04" label="About" title="About" italic="me." />
+        <SectionHeader index="04" label="About" title="About me" />
 
         <div ref={ref} className="grid grid-cols-12 gap-x-6 gap-y-16">
           {/* Statement */}
@@ -36,7 +36,7 @@ export default function AboutMe() {
               {...fade(0)}
             >
               Hey everyone, I&apos;m Romeo Shamoun. I&apos;m an entrepreneur and software engineer focused on{' '}
-              <span className="serif-i" style={{ color: 'var(--accent-light)' }}>building and selling my own product.</span>
+              building and selling my own product.
             </motion.p>
             <motion.p
               className="mt-10 max-w-xl text-lg leading-relaxed"
@@ -63,8 +63,8 @@ export default function AboutMe() {
             </motion.dl>
 
             <motion.div {...fade(0.35)}>
-              <p className="label mb-4" style={{ color: 'var(--spark)' }}>Stack</p>
-              <p className="text-sm leading-loose" style={{ color: 'var(--fg-muted)' }}>
+              <p className="label mb-4" style={{ color: 'var(--accent-light)' }}>Stack</p>
+              <p className="flex flex-wrap text-sm leading-loose" style={{ color: 'var(--fg-muted)' }}>
                 {stack.map((t, i) => (
                   <span key={t}>
                     <span className="transition-colors hover:text-[var(--fg)]">{t}</span>

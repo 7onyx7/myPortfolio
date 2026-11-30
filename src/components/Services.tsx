@@ -7,20 +7,20 @@ const services = [
   {
     title: 'Custom Websites',
     description:
-      'Sleek, high-performance websites that convert visitors into clients. Built with modern frameworks for speed, security, and stunning visuals.',
-    points: ['Responsive Design', 'SEO Optimized', 'Lightning Fast'],
+      'Built from scratch in Next.js, not from a template. I design it, build it, and get it live, so your business looks as good online as it does in person.',
+    points: ['Design + build', 'Mobile first', 'Set up for search'],
   },
   {
     title: 'AI Agents',
     description:
-      'Intelligent AI agents that automate workflows, enhance customer interactions, and give your business a competitive edge.',
-    points: ['Custom Training', 'API Integration', 'Smart Automation'],
+      'AI receptionists that answer your calls, book appointments straight into your calendar, and follow up by email. Plus automations that take the repetitive work off your plate.',
+    points: ['Phone + chat agents', 'Calendar booking', 'Workflow automation'],
   },
   {
     title: 'Full-Stack Apps',
     description:
-      'End-to-end application development from database architecture to polished interfaces. Scalable solutions built to grow with you.',
-    points: ['Scalable Architecture', 'Real-time Features', 'Cloud Ready'],
+      'Web and mobile apps from the database up. Accounts, payments, real-time features, and the backend that runs it all.',
+    points: ['Web + mobile', 'Stripe payments', 'Node + Postgres'],
   },
 ];
 
@@ -31,9 +31,9 @@ export default function Services() {
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
 
   return (
-    <section id="services" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
+    <section id="services" className="relative z-10 py-24 sm:py-40 px-6 sm:px-10">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader index="03" label="Services" title="What I" italic="build." />
+        <SectionHeader index="03" label="Services" title="What I build" />
 
         <div ref={ref} className="border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
           {services.map((s, i) => (
@@ -51,7 +51,7 @@ export default function Services() {
                 style={{ background: 'linear-gradient(90deg, rgba(139,92,246,0.10), transparent 70%)' }}
               />
 
-              <span className="label col-span-2 sm:col-span-1 pt-3 relative" style={{ color: 'var(--spark)' }}>
+              <span className="label col-span-2 sm:col-span-1 pt-3 relative" style={{ color: 'var(--accent-light)' }}>
                 0{i + 1}
               </span>
 

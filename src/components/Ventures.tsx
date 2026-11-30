@@ -25,14 +25,13 @@ export default function Ventures() {
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
 
   return (
-    <section id="ventures" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
+    <section id="ventures" className="relative z-10 py-24 sm:py-40 px-6 sm:px-10">
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           index="01"
           label="Company"
-          title="The company I"
-          italic="run."
-          aside="Founded and operated by me, from the first line of code to the first paying customer."
+          title="The company I run"
+          aside="Founded and built by me."
         />
 
         <div ref={ref} className="grid gap-y-24">
@@ -73,7 +72,7 @@ export default function Ventures() {
               <div className="mt-7 lg:mt-0 flex items-start justify-between gap-6">
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="label" style={{ color: 'var(--spark)' }}>0{i + 1}</span>
+                    <span className="label" style={{ color: 'var(--accent-light)' }}>0{i + 1}</span>
                     {v.subtitle && <span className="label">{v.subtitle}</span>}
                   </div>
                   <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em]">{v.title}</h3>

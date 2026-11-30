@@ -4,19 +4,17 @@ import { useRef } from 'react';
 
 /**
  * Editorial section header: a mono index row with a hairline that draws
- * across, then a large left-aligned headline with an optional serif-italic tail.
+ * across, then a large left-aligned headline ending in a violet full stop.
  */
 export default function SectionHeader({
   index,
   label,
   title,
-  italic,
   aside,
 }: {
   index: string;
   label: string;
   title: string;
-  italic?: string;
   aside?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,9 +22,9 @@ export default function SectionHeader({
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <div ref={ref} className="mb-16 sm:mb-20">
+    <div ref={ref} className="mb-12 sm:mb-20">
       <div className="flex items-center gap-4 mb-10">
-        <span className="label" style={{ color: 'var(--spark)' }}>({index})</span>
+        <span className="label" style={{ color: 'var(--accent-light)' }}>({index})</span>
         <span className="label">{label}</span>
         <motion.span
           className="h-px flex-1 origin-left"
@@ -38,20 +36,15 @@ export default function SectionHeader({
       </div>
 
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <h2 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.04em] leading-[0.95] overflow-hidden">
+        <h2 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.04em] leading-[0.95] overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.22em] -mb-[0.22em]">
           <motion.span
             className="inline-block"
-            initial={{ y: '105%' }}
+            initial={{ y: '135%' }}
             animate={inView ? { y: 0 } : {}}
             transition={{ duration: 0.9, ease }}
           >
             {title}
-            {italic && (
-              <>
-                {' '}
-                <span className="serif-i" style={{ color: 'var(--accent-light)' }}>{italic}</span>
-              </>
-            )}
+            <span style={{ color: 'var(--accent)' }}>.</span>
           </motion.span>
         </h2>
         {aside && (
