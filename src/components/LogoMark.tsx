@@ -2,34 +2,14 @@
 import { motion } from 'framer-motion';
 
 /**
- * Nested triangle logo — inspired by the triforce concept but unique.
- *
- * Geometry:
- *   - Outer triangle (large, pointing up): creates the frame
- *   - Inner triangle (smaller, pointing up): creates a triangular ring between them
- *   - Three small accent triangles at the main vertices (inverted or rotated)
- *
- * Simple, sharp, geometric, premium energy. No text, just pure symbol.
- * All triangles use the gold gradient. The frame is a stroked octagon (same as before).
+ * Orbit mark: a violet orb held inside a broken ring, with a small cyan satellite.
+ * On hover the ring closes slightly, the orb brightens and the satellite
+ * sweeps a half orbit.
  *
  * viewBox: 0 0 100 100
  */
 export default function LogoMark({ size = 36 }: { size?: number }) {
-  const uid = 'rs';
-
-  // Main outer upward-pointing triangle (from bottom-left to bottom-right to apex)
-  const outerTriangle = 'M 20 78 L 80 78 L 50 15 Z';
-
-  // Inner triangle (smaller, same orientation, creates the nested frame)
-  const innerTriangle = 'M 35 65 L 65 65 L 50 30 Z';
-
-  // Three small accent triangles at key vertices
-  // Small upward at top vertex of outer triangle
-  const accentTop = 'M 45 18 L 55 18 L 50 8 Z';
-  // Small downward at bottom-left
-  const accentBL = 'M 23 78 L 30 68 L 16 78 Z';
-  // Small downward at bottom-right
-  const accentBR = 'M 77 78 L 84 68 L 70 78 Z';
+  const uid = 'om';
 
   return (
     <motion.div
@@ -37,19 +17,19 @@ export default function LogoMark({ size = 36 }: { size?: number }) {
       whileHover="hovered"
       initial="idle"
     >
-      {/* Ambient glow behind the mark */}
+      {/* Ambient glow */}
       <motion.div
         variants={{
-          idle:    { opacity: 0, scale: 0.75 },
-          hovered: { opacity: 1, scale: 1.15 },
+          idle: { opacity: 0.35, scale: 0.8 },
+          hovered: { opacity: 1, scale: 1.2 },
         }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
         style={{
           position: 'absolute',
-          inset: -10,
+          inset: -8,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(201,169,110,0.45) 0%, transparent 68%)',
-          filter: 'blur(12px)',
+          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 65%)',
+          filter: 'blur(10px)',
           pointerEvents: 'none',
         }}
       />
@@ -60,148 +40,67 @@ export default function LogoMark({ size = 36 }: { size?: number }) {
         viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        style={{ display: 'block', overflow: 'visible' }}
+        style={{ display: 'block', overflow: 'visible', position: 'relative' }}
       >
         <defs>
-          {/* Gold gradient — diagonal */}
-          <linearGradient id={`${uid}-g`} x1="15" y1="10" x2="85" y2="85" gradientUnits="userSpaceOnUse">
-            <stop offset="0%"   stopColor="#ede0a8" />
-            <stop offset="38%"  stopColor="#c9a96e" />
-            <stop offset="100%" stopColor="#7a5422" />
+          <linearGradient id={`${uid}-ring`} x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#d8ccff" />
+            <stop offset="45%" stopColor="#8b5cf6" />
+            <stop offset="100%" stopColor="#3b1a7a" />
           </linearGradient>
-
-          {/* Drop shadow */}
-          <filter id={`${uid}-s`} x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#c9a96e" floodOpacity="0.5" />
-          </filter>
-
-          {/* Shine sweep */}
-          <linearGradient id={`${uid}-sh`} x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-            <stop offset="0%"   stopColor="white" stopOpacity="0" />
-            <stop offset="40%"  stopColor="white" stopOpacity="0" />
-            <stop offset="50%"  stopColor="white" stopOpacity="0.18" />
-            <stop offset="60%"  stopColor="white" stopOpacity="0" />
-            <stop offset="100%" stopColor="white" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Clip to frame shape */}
-          <clipPath id={`${uid}-clip`}>
-            <path d="M16 4 L84 4 L96 16 L96 84 L84 96 L16 96 L4 84 L4 16 Z" />
-          </clipPath>
+          <radialGradient id={`${uid}-orb`} cx="40%" cy="36%" r="70%">
+            <stop offset="0%" stopColor="#f3eeff" />
+            <stop offset="35%" stopColor="#b49bff" />
+            <stop offset="75%" stopColor="#7c3aed" />
+            <stop offset="100%" stopColor="#2e1065" />
+          </radialGradient>
         </defs>
 
-        {/* ── Frame background ── */}
-        <path
-          d="M16 4 L84 4 L96 16 L96 84 L84 96 L16 96 L4 84 L4 16 Z"
-          fill="rgba(201,169,110,0.04)"
-        />
-
-        {/* ── Frame border ── */}
-        <motion.path
-          d="M16 4 L84 4 L96 16 L96 84 L84 96 L16 96 L4 84 L4 16 Z"
-          fill="none"
-          variants={{
-            idle:    { stroke: 'rgba(201,169,110,0.2)',  strokeWidth: 1.1 },
-            hovered: { stroke: 'rgba(201,169,110,0.7)',  strokeWidth: 1.1 },
-          }}
-          transition={{ duration: 0.3 }}
-        />
-
-        {/* ── Corner accent ticks ── */}
-        <motion.polyline
-          points="4,24 4,16 12,4"
-          fill="none"
-          variants={{
-            idle:    { stroke: 'rgba(201,169,110,0)', strokeWidth: 1.5 },
-            hovered: { stroke: '#e2c891',              strokeWidth: 1.5 },
-          }}
-          transition={{ duration: 0.25 }}
+        {/* Broken outer ring (gap at upper right, where the satellite lives) */}
+        <motion.circle
+          cx="50"
+          cy="50"
+          r="40"
+          stroke={`url(#${uid}-ring)`}
+          strokeWidth="3"
           strokeLinecap="round"
-        />
-        <motion.polyline
-          points="96,76 96,84 88,96"
-          fill="none"
+          pathLength={100}
+          transform="rotate(-30 50 50)"
           variants={{
-            idle:    { stroke: 'rgba(201,169,110,0)', strokeWidth: 1.5 },
-            hovered: { stroke: '#e2c891',              strokeWidth: 1.5 },
+            idle: { strokeDasharray: '84 16', opacity: 0.75 },
+            hovered: { strokeDasharray: '92 8', opacity: 1 },
           }}
-          transition={{ duration: 0.25 }}
-          strokeLinecap="round"
+          transition={{ duration: 0.45, ease: 'easeOut' }}
         />
 
-        {/* ── Outer triangle (stroked, creates frame) ── */}
-        <motion.path
-          d={outerTriangle}
-          fill="none"
-          stroke={`url(#${uid}-g)`}
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-          filter={`url(#${uid}-s)`}
+        {/* Faint inner ring */}
+        <circle cx="50" cy="50" r="28" stroke="rgba(139, 92, 246, 0.18)" strokeWidth="1" />
+
+        {/* Core orb */}
+        <motion.circle
+          cx="50"
+          cy="50"
+          r="15"
+          fill={`url(#${uid}-orb)`}
           variants={{
-            idle:    { opacity: 0.7 },
-            hovered: { opacity: 1 },
+            idle: { scale: 1, opacity: 0.92 },
+            hovered: { scale: 1.08, opacity: 1 },
           }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
+          style={{ transformOrigin: '50px 50px' }}
         />
 
-        {/* ── Inner triangle (stroked, creates nested frame) ── */}
-        <motion.path
-          d={innerTriangle}
-          fill="none"
-          stroke={`url(#${uid}-g)`}
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-          filter={`url(#${uid}-s)`}
+        {/* Satellite: sits in the ring's gap, sweeps half an orbit on hover */}
+        <motion.g
           variants={{
-            idle:    { opacity: 0.5 },
-            hovered: { opacity: 0.8 },
+            idle: { rotate: 0 },
+            hovered: { rotate: 180 },
           }}
-          transition={{ duration: 0.3 }}
-        />
-
-        {/* ── Accent triangles (small filled shapes at key points) ── */}
-        <motion.path
-          d={accentTop}
-          fill={`url(#${uid}-g)`}
-          filter={`url(#${uid}-s)`}
-          variants={{
-            idle:    { opacity: 0 },
-            hovered: { opacity: 1 },
-          }}
-          transition={{ duration: 0.25 }}
-        />
-        <motion.path
-          d={accentBL}
-          fill={`url(#${uid}-g)`}
-          filter={`url(#${uid}-s)`}
-          variants={{
-            idle:    { opacity: 0 },
-            hovered: { opacity: 1 },
-          }}
-          transition={{ duration: 0.25 }}
-        />
-        <motion.path
-          d={accentBR}
-          fill={`url(#${uid}-g)`}
-          filter={`url(#${uid}-s)`}
-          variants={{
-            idle:    { opacity: 0 },
-            hovered: { opacity: 1 },
-          }}
-          transition={{ duration: 0.25 }}
-        />
-
-        {/* ── Shine sweep overlay ── */}
-        <motion.rect
-          x="4" y="4" width="92" height="92"
-          fill={`url(#${uid}-sh)`}
-          clipPath={`url(#${uid}-clip)`}
-          variants={{
-            idle:    { opacity: 0 },
-            hovered: { opacity: 1 },
-          }}
-          transition={{ duration: 0.4 }}
-        />
+          transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+          style={{ transformOrigin: '50px 50px' }}
+        >
+          <circle cx="78.3" cy="21.7" r="5" fill="#2ee6ff" />
+        </motion.g>
       </svg>
     </motion.div>
   );

@@ -2,7 +2,6 @@
 import { useEffect, useRef } from 'react';
 import SmoothScroll from '@/components/SmoothScroll';
 import MagneticCursor from '@/components/MagneticCursor';
-import MouseAurora from '@/components/MouseAurora';
 import ScrollProgress from '@/components/ScrollProgress';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -14,12 +13,12 @@ import CallToAction from '@/components/CallToAction';
 
 // Ambient color configs per section
 const sectionColors: Record<string, { r: number; g: number; b: number; opacity: number }> = {
-  home:     { r: 201, g: 169, b: 110, opacity: 0.08 },
-  ventures: { r: 201, g: 169, b: 110, opacity: 0.12 },
-  services: { r: 201, g: 169, b: 110, opacity: 0.14 },
-  work:     { r: 100, g: 140, b: 200, opacity: 0.12 },
-  about:    { r: 150, g: 120, b: 200, opacity: 0.12 },
-  contact:  { r: 201, g: 169, b: 110, opacity: 0.14 },
+  home:     { r: 139, g: 92, b: 246, opacity: 0.08 },
+  ventures: { r: 124, g: 58, b: 237, opacity: 0.12 },
+  services: { r: 168, g: 85, b: 247, opacity: 0.14 },
+  work:     { r: 46, g: 230, b: 255, opacity: 0.12 },
+  about:    { r: 99, g: 102, b: 241, opacity: 0.12 },
+  contact:  { r: 139, g: 92, b: 246, opacity: 0.14 },
 };
 
 export default function Home() {
@@ -55,7 +54,6 @@ export default function Home() {
     <SmoothScroll>
       <div ref={mainRef} className="relative min-h-screen" style={{ background: 'var(--bg)', color: 'var(--fg)' }}>
         <MagneticCursor />
-        <MouseAurora />
         <ScrollProgress />
         <Navbar />
 

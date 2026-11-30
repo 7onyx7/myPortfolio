@@ -1,26 +1,22 @@
 'use client';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FiGlobe, FiCpu, FiLayers } from 'react-icons/fi';
-import ScrollRevealText from './ScrollRevealText';
+import SectionHeader from './SectionHeader';
 
 const services = [
   {
-    icon: FiGlobe,
     title: 'Custom Websites',
     description:
       'Sleek, high-performance websites that convert visitors into clients. Built with modern frameworks for speed, security, and stunning visuals.',
     points: ['Responsive Design', 'SEO Optimized', 'Lightning Fast'],
   },
   {
-    icon: FiCpu,
     title: 'AI Agents',
     description:
       'Intelligent AI agents that automate workflows, enhance customer interactions, and give your business a competitive edge.',
     points: ['Custom Training', 'API Integration', 'Smart Automation'],
   },
   {
-    icon: FiLayers,
     title: 'Full-Stack Apps',
     description:
       'End-to-end application development from database architecture to polished interfaces. Scalable solutions built to grow with you.',
@@ -28,113 +24,53 @@ const services = [
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.2 + i * 0.15,
-      duration: 0.6,
-      ease: [0.25, 0.46, 0.45, 0.94],
-    },
-  }),
-};
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Services() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
 
   return (
-    <section id="services" className="relative z-10 py-32 px-6 sm:px-8">
-      <div ref={ref} className="max-w-6xl mx-auto">
-        {/* Heading */}
-        <div className="mb-20 text-center">
-          <ScrollRevealText
-            as="h2"
-            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight"
-            style-color="var(--fg)"
-          >
-            What I Build
-          </ScrollRevealText>
-          <motion.div
-            className="mt-4 mx-auto w-16 h-[1px]"
-            style={{ backgroundColor: 'var(--accent)' }}
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          />
-        </div>
+    <section id="services" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader index="03" label="Services" title="What I" italic="build." />
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((service, i) => (
+        <div ref={ref} className="border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+          {services.map((s, i) => (
             <motion.div
-              key={service.title}
-              className="glass rounded-2xl p-8 group relative overflow-hidden"
-              custom={i}
-              variants={cardVariants}
-              initial="hidden"
-              animate={isInView ? 'visible' : 'hidden'}
-              whileHover={{
-                borderColor: 'rgba(201, 169, 110, 0.2)',
-                y: -4,
-              }}
-              transition={{ duration: 0.3 }}
-              data-magnetic
+              key={s.title}
+              className="group relative grid grid-cols-12 gap-x-6 gap-y-4 py-10 sm:py-12 border-b"
+              style={{ borderColor: 'rgba(255,255,255,0.08)' }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.1 + i * 0.12, duration: 0.9, ease }}
             >
-              {/* Icon */}
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
-                style={{ backgroundColor: 'rgba(201, 169, 110, 0.1)' }}
-              >
-                <service.icon
-                  className="w-6 h-6"
-                  style={{ color: 'var(--accent)' }}
-                />
-              </div>
+              {/* Hover wash */}
+              <span
+                className="pointer-events-none absolute inset-0 origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                style={{ background: 'linear-gradient(90deg, rgba(139,92,246,0.10), transparent 70%)' }}
+              />
 
-              {/* Title */}
-              <h3
-                className="text-xl font-semibold mb-3"
-                style={{ color: 'var(--fg)' }}
-              >
-                {service.title}
+              <span className="label col-span-2 sm:col-span-1 pt-3 relative" style={{ color: 'var(--spark)' }}>
+                0{i + 1}
+              </span>
+
+              <h3 className="relative col-span-10 sm:col-span-5 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+                {s.title}
               </h3>
 
-              {/* Description */}
-              <p
-                className="text-sm leading-relaxed mb-6"
-                style={{ color: 'var(--fg-muted)' }}
-              >
-                {service.description}
-              </p>
-
-              {/* Points */}
-              <ul className="space-y-2">
-                {service.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-center gap-2 text-sm"
-                    style={{ color: 'var(--fg-muted)' }}
-                  >
-                    <span
-                      className="w-1 h-1 rounded-full"
-                      style={{ backgroundColor: 'var(--accent)' }}
-                    />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Hover glow overlay */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 0%, rgba(201,169,110,0.06) 0%, transparent 60%)',
-                }}
-              />
+              <div className="relative col-span-12 sm:col-span-6 sm:pt-2">
+                <p className="text-base leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+                  {s.description}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                  {s.points.map((p) => (
+                    <span key={p} className="label" style={{ color: 'var(--fg)' }}>
+                      / {p}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

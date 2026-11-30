@@ -20,7 +20,7 @@ https://7onyx7.vercel.app
 
 ## 📖 About
 
-Hey everyone, I’m Romeo Shamoun. I’m a passionate CS student and software engineer currently focused on building and selling my own product. I am focused on catching more revenue and booking more appointments for different service-based businesses.
+Hey everyone, I’m Romeo Shamoun. I’m an entrepreneur and software engineer focused on building and selling my own product. I am focused on catching more revenue and booking more appointments for different service-based businesses.
 
 
 ## 🧰 Tech Stack

@@ -2,13 +2,17 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
-import ScrollRevealText from './ScrollRevealText';
 import { useHaptics } from '@/hooks/useHaptics';
 
+const EMAIL = 'romeo.shamoun23@gmail.com';
+
 const socials = [
-  { icon: FiGithub, href: 'https://github.com/7onyx7', label: 'GitHub' },
-  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/romeoshamoun', label: 'LinkedIn' },
+  { href: 'https://github.com/7onyx7', label: 'GitHub', icon: FiGithub },
+  { href: 'https://www.linkedin.com/in/romeoshamoun', label: 'LinkedIn', icon: FiLinkedin },
+  { href: `mailto:${EMAIL}`, label: 'Email', icon: FiMail },
 ];
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function CallToAction() {
   const ref = useRef<HTMLDivElement>(null);
@@ -16,97 +20,97 @@ export default function CallToAction() {
   const haptics = useHaptics();
 
   return (
-    <section id="contact" className="relative z-10 py-32 px-6 sm:px-8">
-      <div ref={ref} className="max-w-3xl mx-auto text-center">
-        {/* Statement */}
-        <ScrollRevealText
-          as="h2"
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight"
-        >
-          Let&apos;s build something together.
-        </ScrollRevealText>
+    <section id="contact" className="relative z-10 overflow-hidden pt-32 sm:pt-48 px-6 sm:px-10">
+      {/* Horizon glow */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
+        style={{
+          background:
+            'radial-gradient(60% 70% at 50% 100%, rgba(139,92,246,0.35) 0%, rgba(76,29,149,0.12) 45%, transparent 75%)',
+        }}
+      />
 
-        {/* Subtitle */}
-        <motion.p
-          className="mt-6 text-base sm:text-lg max-w-lg mx-auto"
-          style={{ color: 'var(--fg-muted)' }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.6, duration: 0.6 }}
-        >
-          Have a project in mind? I&apos;m always open to new opportunities and
-          collaborations.
-        </motion.p>
-
-        {/* CTA Button */}
-        <motion.a
-          href="mailto:romeo.shamoun23@gmail.com"
-          data-magnetic
-          className="inline-flex items-center gap-3 mt-12 px-10 py-4 rounded-full border text-base font-medium tracking-wider uppercase transition-all duration-300"
-          style={{
-            borderColor: 'rgba(201, 169, 110, 0.4)',
-            color: 'var(--accent)',
-          }}
-          onClick={() => haptics.medium()}
-          whileHover={{
-            borderColor: 'rgba(201, 169, 110, 1)',
-            boxShadow: '0 0 40px rgba(201, 169, 110, 0.2)',
-            scale: 1.05,
-          }}
-          whileTap={{ scale: 0.95 }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.8, duration: 0.6 }}
-        >
-          <FiMail className="w-5 h-5" />
-          Get in Touch
-        </motion.a>
-
-        {/* Socials */}
+      <div ref={ref} className="relative max-w-7xl mx-auto">
         <motion.div
-          className="flex justify-center gap-6 mt-12"
+          className="flex items-center gap-4 mb-10"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 1, duration: 0.6 }}
+          transition={{ duration: 0.8 }}
         >
-          {socials.map((social) => (
-            <motion.a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full flex items-center justify-center transition-colors"
-              style={{
-                backgroundColor: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.06)',
-                color: 'var(--fg-muted)',
-              }}
-              onClick={() => haptics.light()}
-              whileHover={{
-                borderColor: 'rgba(201,169,110,0.3)',
-                color: '#c9a96e',
-                y: -2,
-              }}
-              data-magnetic
-              aria-label={social.label}
-            >
-              <social.icon className="w-5 h-5" />
-            </motion.a>
+          <span className="label" style={{ color: 'var(--spark)' }}>(05)</span>
+          <span className="label">Contact</span>
+        </motion.div>
+
+        <h2 className="font-semibold tracking-[-0.05em] leading-[0.9] text-[16vw] sm:text-[11vw]">
+          {[
+            <>Let&apos;s build</>,
+            <>something <span key="i" className="serif-i" style={{ color: 'var(--accent-light)' }}>together.</span></>,
+          ].map((line, i) => (
+            <span key={i} className="block overflow-hidden pb-[0.08em]">
+              <motion.span
+                className="block"
+                initial={{ y: '110%' }}
+                animate={isInView ? { y: 0 } : {}}
+                transition={{ delay: i * 0.12, duration: 1.1, ease }}
+              >
+                {line}
+              </motion.span>
+            </span>
           ))}
+        </h2>
+
+        <motion.div
+          className="mt-14 flex flex-col md:flex-row md:items-end md:justify-between gap-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.4, duration: 0.9, ease }}
+        >
+          <p className="max-w-sm text-lg leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+            Have a project in mind? I&apos;m always open to new opportunities and collaborations.
+          </p>
+
+          <a
+            href={`mailto:${EMAIL}`}
+            onClick={() => haptics.medium()}
+            data-magnetic
+            className="group relative inline-flex items-center gap-4 rounded-full px-8 py-5 text-base font-medium overflow-hidden"
+            style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+          >
+            <span
+              className="absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+              style={{ background: 'var(--accent)' }}
+            />
+            <span className="relative transition-colors duration-500 group-hover:text-white">Get in touch</span>
+            <span className="relative transition-all duration-500 group-hover:translate-x-1 group-hover:text-white">→</span>
+          </a>
         </motion.div>
 
         {/* Footer */}
-        <motion.div
-          className="mt-24 pt-8 border-t"
-          style={{ borderColor: 'rgba(255,255,255,0.05)' }}
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 1.2, duration: 0.6 }}
+        <footer
+          className="mt-32 sm:mt-40 py-8 border-t flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between"
+          style={{ borderColor: 'rgba(255,255,255,0.08)' }}
         >
-          <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-            &copy; {new Date().getFullYear()} Romeo Shamoun &middot; Built with Next.js
-          </p>
-        </motion.div>
+          <span className="label">&copy; {new Date().getFullYear()} Romeo Shamoun</span>
+          <div className="flex gap-3">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                onClick={() => haptics.light()}
+                aria-label={s.label}
+                title={s.label}
+                data-magnetic
+                className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-white/15 text-[var(--fg)] transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-transparent"
+              >
+                <span className="absolute inset-0 translate-y-full rounded-full bg-[var(--accent)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
+                <s.icon className="relative h-[18px] w-[18px]" />
+              </a>
+            ))}
+          </div>
+          <a href="#home" className="label transition-colors hover:text-[var(--fg)]">Back to top ↑</a>
+        </footer>
       </div>
     </section>
   );

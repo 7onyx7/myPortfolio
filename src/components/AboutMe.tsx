@@ -1,129 +1,78 @@
 'use client';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import ScrollRevealText from './ScrollRevealText';
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiPostgresql,
-  SiNodedotjs,
-  SiPython,
-  SiCplusplus,
-} from 'react-icons/si';
+import SectionHeader from './SectionHeader';
 
-const techStack = [
-  { name: 'React', icon: SiReact },
-  { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'TypeScript', icon: SiTypescript },
-  { name: 'Tailwind', icon: SiTailwindcss },
-  { name: 'PostgreSQL', icon: SiPostgresql },
-  { name: 'Node.js', icon: SiNodedotjs },
-  { name: 'Python', icon: SiPython },
-  { name: 'C++', icon: SiCplusplus },
+const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind', 'PostgreSQL', 'Node.js', 'Python', 'C++'];
+
+const facts = [
+  { k: 'Based', v: 'Chicago, building for the world' },
+  { k: 'Building', v: 'NightAI' },
+  { k: 'Award', v: 'Patient Safety Technology Challenge, Uncommon Hacks 2025' },
 ];
 
-const techVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.4 + i * 0.08,
-      duration: 0.5,
-      ease: [0.25, 0.46, 0.45, 0.94],
-    },
-  }),
-};
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function AboutMe() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
 
-  return (
-    <section id="about" className="relative z-10 py-32 px-6 sm:px-8">
-      <div ref={ref} className="max-w-6xl mx-auto">
-        {/* Heading */}
-        <div className="mb-20 text-center">
-          <ScrollRevealText
-            as="h2"
-            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight"
-          >
-            About Me
-          </ScrollRevealText>
-          <motion.div
-            className="mt-4 mx-auto w-16 h-[1px]"
-            style={{ backgroundColor: 'var(--accent)' }}
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          />
-        </div>
+  const fade = (d: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: isInView ? { opacity: 1, y: 0 } : {},
+    transition: { delay: d, duration: 0.9, ease },
+  });
 
-        <div className="grid md:grid-cols-2 gap-16 items-start">
-          {/* Left — Narrative */}
-          <div>
-            <ScrollRevealText
-              as="p"
-              className="text-lg sm:text-xl leading-relaxed mb-6"
-              delay={0.2}
+  return (
+    <section id="about" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader index="04" label="About" title="About" italic="me." />
+
+        <div ref={ref} className="grid grid-cols-12 gap-x-6 gap-y-16">
+          {/* Statement */}
+          <div className="col-span-12 lg:col-span-8">
+            <motion.p
+              className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] leading-[1.1]"
+              {...fade(0)}
             >
-              Hey everyone, I&apos;m Romeo Shamoun. I&apos;m a passionate CS student and software engineer currently focused on building and selling my own product.
-            </ScrollRevealText>
-            <ScrollRevealText
-              as="p"
-              className="text-base leading-relaxed mb-6"
-              delay={0.4}
-              staggerDelay={0.02}
+              Hey everyone, I&apos;m Romeo Shamoun. I&apos;m an entrepreneur and software engineer focused on{' '}
+              <span className="serif-i" style={{ color: 'var(--accent-light)' }}>building and selling my own product.</span>
+            </motion.p>
+            <motion.p
+              className="mt-10 max-w-xl text-lg leading-relaxed"
+              style={{ color: 'var(--fg-muted)' }}
+              {...fade(0.15)}
             >
               I am focused on catching more revenue and booking more appointments for different service-based businesses.
-            </ScrollRevealText>
-            <ScrollRevealText
-              as="p"
-              className="text-base leading-relaxed"
-              delay={0.6}
-              staggerDelay={0.02}
-            >
-              Winner of the Patient Safety Technology Challenge at Uncommon Hacks 2025. Based in Chicago, building for the world.
-            </ScrollRevealText>
+            </motion.p>
           </div>
 
-          {/* Right — Tech Stack Grid */}
-          <div>
-            <motion.p
-              className="text-xs uppercase tracking-widest mb-8"
-              style={{ color: 'var(--accent)' }}
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-            >
-              Tech Stack
-            </motion.p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {techStack.map((tech, i) => (
-                <motion.div
-                  key={tech.name}
-                  className="glass rounded-xl p-4 flex flex-col items-center gap-3 group"
-                  custom={i}
-                  variants={techVariants}
-                  initial="hidden"
-                  animate={isInView ? 'visible' : 'hidden'}
-                  whileHover={{ y: -2, borderColor: 'rgba(201,169,110,0.2)' }}
+          {/* Facts + stack */}
+          <div className="col-span-12 lg:col-span-4 space-y-12">
+            <motion.dl className="border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }} {...fade(0.25)}>
+              {facts.map((f) => (
+                <div
+                  key={f.k}
+                  className="grid grid-cols-3 gap-4 py-4 border-b"
+                  style={{ borderColor: 'rgba(255,255,255,0.08)' }}
                 >
-                  <tech.icon
-                    className="w-6 h-6 transition-colors"
-                    style={{ color: 'var(--fg-muted)' }}
-                  />
-                  <span
-                    className="text-xs font-medium"
-                    style={{ color: 'var(--fg-muted)' }}
-                  >
-                    {tech.name}
-                  </span>
-                </motion.div>
+                  <dt className="label pt-0.5">{f.k}</dt>
+                  <dd className="col-span-2 text-sm leading-relaxed">{f.v}</dd>
+                </div>
               ))}
-            </div>
+            </motion.dl>
+
+            <motion.div {...fade(0.35)}>
+              <p className="label mb-4" style={{ color: 'var(--spark)' }}>Stack</p>
+              <p className="text-sm leading-loose" style={{ color: 'var(--fg-muted)' }}>
+                {stack.map((t, i) => (
+                  <span key={t}>
+                    <span className="transition-colors hover:text-[var(--fg)]">{t}</span>
+                    {i < stack.length - 1 && <span className="mx-2 opacity-40">/</span>}
+                  </span>
+                ))}
+              </p>
+            </motion.div>
           </div>
         </div>
       </div>

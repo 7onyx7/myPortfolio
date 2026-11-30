@@ -76,7 +76,7 @@ export default function MagneticCursor() {
           y: cursorY,
           width: 6,
           height: 6,
-          backgroundColor: '#c9a96e',
+          backgroundColor: '#2ee6ff',
           translateX: '-50%',
           translateY: '-50%',
           opacity: isVisible ? 1 : 0,
@@ -96,11 +96,11 @@ export default function MagneticCursor() {
           width: isHovering ? 56 : 40,
           height: isHovering ? 56 : 40,
           borderColor: isHovering
-            ? 'rgba(201, 169, 110, 0.6)'
-            : 'rgba(201, 169, 110, 0.25)',
+            ? 'rgba(139, 92, 246, 0.6)'
+            : 'rgba(139, 92, 246, 0.25)',
           boxShadow: isHovering
-            ? '0 0 20px rgba(201, 169, 110, 0.15)'
-            : '0 0 0px rgba(201, 169, 110, 0)',
+            ? '0 0 20px rgba(139, 92, 246, 0.15)'
+            : '0 0 0px rgba(139, 92, 246, 0)',
         }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
       />
@@ -115,7 +115,7 @@ export default function MagneticCursor() {
           translateX: '-50%',
           translateY: '-50%',
           background:
-            'radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%)',
+            'radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%)',
           opacity: isVisible ? 1 : 0,
         }}
       />

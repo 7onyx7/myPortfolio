@@ -1,10 +1,10 @@
 'use client';
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useHaptics } from '@/hooks/useHaptics';
 import Image from 'next/image';
 import { FiExternalLink, FiGithub, FiChevronDown } from 'react-icons/fi';
-import ScrollRevealText from './ScrollRevealText';
+import SectionHeader from './SectionHeader';
 import projectsData from '@/data/projects.json';
 
 interface Project {
@@ -34,7 +34,6 @@ export default function ProjectGallery() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
   const haptics = useHaptics();
 
   const filtered =
@@ -43,27 +42,12 @@ export default function ProjectGallery() {
       : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="work" className="relative z-10 py-32 px-6 sm:px-8">
-      <div ref={ref} className="max-w-6xl mx-auto">
-        {/* Heading */}
-        <div className="mb-16 text-center">
-          <ScrollRevealText
-            as="h2"
-            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight"
-          >
-            Projects
-          </ScrollRevealText>
-          <motion.div
-            className="mt-4 mx-auto w-16 h-[1px]"
-            style={{ backgroundColor: 'var(--accent)' }}
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          />
-        </div>
+    <section id="work" className="relative z-10 py-32 sm:py-40 px-6 sm:px-10">
+      <div ref={ref} className="max-w-7xl mx-auto">
+        <SectionHeader index="02" label="Selected work" title="Things I" italic="shipped." />
 
         {/* Filter pills */}
-        <div className="flex justify-center gap-2 mb-12 relative">
+        <div className="flex flex-wrap gap-2 mb-12 relative">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -109,11 +93,11 @@ export default function ProjectGallery() {
                   duration: 0.5,
                   layout: { type: 'spring', stiffness: 300, damping: 30 },
                 }}
-                className="glass rounded-xl overflow-hidden group"
+                className="rounded-2xl overflow-hidden group border border-white/[0.08] bg-white/[0.015] transition-colors duration-500 hover:border-[rgba(139,92,246,0.45)]"
                 data-magnetic
               >
                 {/* Card image */}
-                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[rgba(201,169,110,0.05)] to-transparent">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[rgba(139,92,246,0.05)] to-transparent">
                   {project.imageUrl ? (
                     <Image
                       src={project.imageUrl}

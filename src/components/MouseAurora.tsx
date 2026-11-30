@@ -12,7 +12,7 @@ import { useEffect, useRef } from 'react';
  * Implementation:
  * - Zero React re-renders during motion: rAF loop writes directly to
  *   blob element style.transform via DOM refs.
- * - mix-blend-mode: screen → warm gold light adds onto the dark background.
+ * - mix-blend-mode: screen → violet light adds onto the dark background.
  * - Touch devices: rAF still runs but targets are fixed at viewport center
  *   (static, no wasted tracking overhead).
  */
@@ -20,7 +20,7 @@ import { useEffect, useRef } from 'react';
 const BLOBS = [
   {
     size: 620,
-    color: 'rgba(201,169,110,0.22)',
+    color: 'rgba(139, 92, 246, 0.22)',
     blur: 100,
     lerp: 0.065,
     ox: 0,
@@ -30,7 +30,7 @@ const BLOBS = [
   },
   {
     size: 460,
-    color: 'rgba(220,145,45,0.15)',
+    color: 'rgba(91,33,182,0.22)',
     blur: 80,
     lerp: 0.038,
     ox: 100,
@@ -40,7 +40,7 @@ const BLOBS = [
   },
   {
     size: 740,
-    color: 'rgba(245,205,145,0.09)',
+    color: 'rgba(46,230,255,0.06)',
     blur: 145,
     lerp: 0.022,
     ox: -60,

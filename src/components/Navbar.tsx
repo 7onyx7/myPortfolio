@@ -6,7 +6,7 @@ import { useHaptics } from '@/hooks/useHaptics';
 import LogoMark from './LogoMark';
 
 const navItems = [
-  { name: 'Ventures', href: '#ventures' },
+  { name: 'NightAI', href: '#ventures' },
   { name: 'Work', href: '#work' },
   { name: 'Services', href: '#services' },
   { name: 'About', href: '#about' },
@@ -61,11 +61,11 @@ export default function Navbar() {
       transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'bg-[#050505]/80 backdrop-blur-xl border-b border-white/[0.06]'
+          ? 'bg-[#06040b]/80 backdrop-blur-xl border-b border-white/[0.06]'
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 sm:px-8">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <button
